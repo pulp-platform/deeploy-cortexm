@@ -5,7 +5,8 @@
 from ortools.constraint_solver.pywrapcp import IntVar
 
 from deeploy import NetworkContext, NodeTemplate, OperatorRepresentation
-from deeploy.targets.cortexm.data_types import cmsis_nn_context, cmsis_nn_conv_params, cmsis_nn_dims, \
+
+from deeploy_cortexm.data_types import cmsis_nn_context, cmsis_nn_conv_params, cmsis_nn_dims, \
     cmsis_nn_per_channel_quant_params
 
 

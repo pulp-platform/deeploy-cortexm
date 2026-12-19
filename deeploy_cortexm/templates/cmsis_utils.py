@@ -4,8 +4,8 @@
 
 import numpy as np
 
-from deeploy.targets.cortexm.data_types import cmsis_nn_activation, cmsis_nn_context, cmsis_nn_conv_params, \
-    cmsis_nn_dims, cmsis_nn_fc_params, cmsis_nn_per_channel_quant_params, cmsis_nn_per_tensor_quant_params
+from deeploy_cortexm.data_types import cmsis_nn_activation, cmsis_nn_context, cmsis_nn_conv_params, cmsis_nn_dims, \
+    cmsis_nn_fc_params, cmsis_nn_per_channel_quant_params, cmsis_nn_per_tensor_quant_params
 
 
 def bind_conv_params(ctxt, name, rep_name, batch, op_repr):

@@ -19,13 +19,14 @@ from deeploy.stdlib.parsers import AddParser, DebugParser, DummyParser, FlattenP
     UnsqueezeParser, iLayerNormParser, iSoftmaxParser
 from deeploy.stdlib.passes import IntegerDivRequantMergePass, MergeConstAddAndRequantPass, iGELURequantMergePass
 from deeploy.stdlib.templates import allocate_template, free_template
-from deeploy.targets.cortexm.bindings import cmsis_clca_binding, cmsis_conv1d_bindings, cmsis_conv2d_binding, \
+
+from deeploy_cortexm.bindings import cmsis_clca_binding, cmsis_conv1d_bindings, cmsis_conv2d_binding, \
     cmsis_dw_conv1d_bindings, cmsis_dw_conv2d_binding, cmsis_gemm_bindings, cmsis_linear_attention_binding, \
     cmsis_max_pool2d_binding
-from deeploy.targets.cortexm.layers import CMSISRQSConvLayer, CMSISRQSGEMMLayer
-from deeploy.targets.cortexm.parsers import CMSISCLCAParser, CMSISConv1DParser, CMSISConv2DParser, \
-    CMSISDWConv1DParser, CMSISDWConv2DParser, CMSISGEMMParser, CMSISLinearAttentionParser, CMSISMaxPool2DParser
-from deeploy.targets.cortexm.topology_optimization_passes.passes import ConvRequantMergePass, GEMMRequantMergePass, \
+from deeploy_cortexm.layers import CMSISRQSConvLayer, CMSISRQSGEMMLayer
+from deeploy_cortexm.parsers import CMSISCLCAParser, CMSISConv1DParser, CMSISConv2DParser, CMSISDWConv1DParser, \
+    CMSISDWConv2DParser, CMSISGEMMParser, CMSISLinearAttentionParser, CMSISMaxPool2DParser
+from deeploy_cortexm.topology_optimization_passes.passes import ConvRequantMergePass, GEMMRequantMergePass, \
     LinearAttentionAlignmentPass, MatMulRequantMergePass, MHSAAlignmentPass
 
 add_mapper = NodeMapper(AddParser(), basic_add_bindings)
