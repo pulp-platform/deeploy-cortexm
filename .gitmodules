@@ -1,0 +1,3 @@
+[submodule "CMSIS-NN"]
+	path = lib/third_party/CMSIS-NN
+	url = https://github.com/ARM-software/CMSIS-NN.git
