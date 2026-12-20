@@ -78,8 +78,6 @@ def generate_test_outputs_header(deployer: NetworkDeployer, test_outputs: list[n
 
         vector_name = f"testOutputVector{index}"
         vectors.append(vector_name)
-        ret_str += f"#define OUTPUTTYPE {data_type.type_name}\n"
-        ret_str += f"#define ISOUTPUTFLOAT {int(data_type.type_name == 'float32_t')}\n"
         ret_str += _c_array(data_type, vector_name, values)
 
     ret_str += f"void* testOutputVector[{len(vectors)}] = {{{', '.join(vectors)}}};\n"
@@ -96,8 +94,8 @@ def generate_network_header(deployer: NetworkDeployer) -> str:
     #include <stdint.h>
     #include <stdlib.h>
     {deployer.generate_include_string()}
-    void RunNetwork(uint32_t core_id, uint32_t numThreads);
-    void InitNetwork(uint32_t core_id, uint32_t numThread);
+    void RunNetwork(void);
+    void InitNetwork(void);
 
     {deployer.generate_io_buffer_initialization_code()}
     #endif
@@ -114,11 +112,11 @@ def generate_network_implementation(deployer: NetworkDeployer, verbosity_cfg: Co
     #include "Network.h"
 
     {deployer.generate_buffer_initialization_code()}{deployer.generate_global_definition_code()}
-    void RunNetwork(__attribute__((unused)) uint32_t core_id, __attribute__((unused)) uint32_t numThreads){{
+    void RunNetwork(void){{
     {deployer.generate_inference_initialization_code()}{deployer.generate_function(verbosity_cfg)}
     }}
 
-    void InitNetwork(__attribute__((unused)) uint32_t core_id, __attribute__((unused)) uint32_t numThreads){{
+    void InitNetwork(void){{
     {deployer.generate_engine_initialization_code()}{deployer.generate_buffer_allocation_code()}
     }}
     """
