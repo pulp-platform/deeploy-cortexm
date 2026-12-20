@@ -21,7 +21,8 @@ target_compile_options(cmsis-nn
   PRIVATE
   -DARM_MATH_DSP
   -DARM_MATH_LOOPUNROLL
-  -Ofast
+  -O3
+  -ffast-math
   # SCHEREMO: Waive CMSIS-NN warnings
   -Wno-sign-conversion
   -Wno-conversion

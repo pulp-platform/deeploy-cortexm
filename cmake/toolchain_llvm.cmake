@@ -28,7 +28,6 @@ add_compile_options(
   -fomit-frame-pointer
   -fno-exceptions
   -fno-rtti
-  -mno-relax
   -O2
   -g3
   -DNUM_CORES=${NUM_CORES}
