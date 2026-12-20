@@ -27,7 +27,7 @@ add_compile_options(
   -Wall
   -g
   -O2
-  -I${TOOLCHAIN_INSTALL_DIR}/picolibc/arm/include
+  --specs=picolibc.specs
 )
 
 add_link_options(
@@ -37,7 +37,7 @@ add_link_options(
   -MMD
   -MP
   -Wl,--print-memory-usage
-  -L${TOOLCHAIN_INSTALL_DIR}/picolibc/arm/lib
+  --specs=picolibc.specs
   -Tpicolibc.ld
   -Wl,--defsym=__flash=0x00000000
   -Wl,--defsym=__flash_size=0x400000
