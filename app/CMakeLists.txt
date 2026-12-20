@@ -2,23 +2,16 @@
 #
 # SPDX-License-Identifier: Apache-2.0
 
-set(ProjectId ${TESTNAME})
+set(GENERATED_SOURCE "" CACHE PATH "Folder with the C files written by scripts/deploy.py")
 
-file(GLOB_RECURSE SOURCES
-    src/CycleCounter.c
-    src/deeploytest.c
-)
+add_library(network OBJECT ${GENERATED_SOURCE}/Network.c)
+target_include_directories(network PUBLIC ${GENERATED_SOURCE})
+target_link_libraries(network PUBLIC deeploycmsis)
 
-add_deeploy_executable(${ProjectId} EXCLUDE_FROM_ALL ${SOURCES} )
-target_compile_options(${ProjectId} PRIVATE
-  -fno-inline-functions
-)
+add_executable(deeploytest src/CycleCounter.c src/deeploytest.c)
+target_compile_options(deeploytest PRIVATE -fno-inline-functions)
+target_include_directories(deeploytest PRIVATE ${CMAKE_CURRENT_LIST_DIR}/inc)
+target_link_libraries(deeploytest PRIVATE network)
 
-target_include_directories(${ProjectId} PRIVATE ${CMAKE_CURRENT_LIST_DIR}/inc)
-
-target_link_libraries(${ProjectId} PRIVATE network deeploylib)
-
-add_binary_dump(${ProjectId})
-add_qemu_emulation(${ProjectId})
-
-link_compile_dump(${TESTNAME})
+add_binary_dump(deeploytest)
+add_qemu_emulation(deeploytest)

@@ -6,12 +6,14 @@ file(GLOB_RECURSE SOURCES
   "src/**"
 )
 
-add_deeploy_library(deeploycmsis STATIC ${SOURCES})
+add_library(deeploycmsis STATIC ${SOURCES})
 
 target_include_directories(deeploycmsis
   PUBLIC
   ${CMAKE_CURRENT_LIST_DIR}/inc
 )
+
+target_link_libraries(deeploycmsis PUBLIC deeploystdlib)
 
 # SCHEREMO: CMSIS-NN
 add_subdirectory(third_party/CMSIS-NN)
