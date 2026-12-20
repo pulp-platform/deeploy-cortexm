@@ -60,11 +60,11 @@ def generate_test_inputs_header(deployer: NetworkDeployer, test_inputs: list[np.
 
         values = _shape_broadcast(deployer.ctxt, values, buffer_name)
 
-        vector_name = f"testInputVector{index}"
+        vector_name = f"test_input_{index}"
         vectors.append(vector_name)
         ret_str += _c_array(deployer.ctxt.lookup(buffer_name)._type.referenced_type, vector_name, values)
 
-    ret_str += f"void* testInputVector[{len(vectors)}] = {{{', '.join(vectors)}}};\n"
+    ret_str += f"void* test_inputs[{len(vectors)}] = {{{', '.join(vectors)}}};\n"
 
     return ret_str
 
@@ -76,11 +76,11 @@ def generate_test_outputs_header(deployer: NetworkDeployer, test_outputs: list[n
     for index, values in enumerate(test_outputs):
         data_type = deployer.ctxt.lookup(f"output_{index}")._type.referenced_type
 
-        vector_name = f"testOutputVector{index}"
+        vector_name = f"test_output_{index}"
         vectors.append(vector_name)
         ret_str += _c_array(data_type, vector_name, values)
 
-    ret_str += f"void* testOutputVector[{len(vectors)}] = {{{', '.join(vectors)}}};\n"
+    ret_str += f"void* test_outputs[{len(vectors)}] = {{{', '.join(vectors)}}};\n"
 
     return ret_str
 
@@ -92,8 +92,8 @@ def generate_network_header(deployer: NetworkDeployer) -> str:
     #define DEEPLOY_NETWORK_H
     #include <stdint.h>
     {deployer.generate_include_string()}
-    void RunNetwork(void);
-    void InitNetwork(void);
+    void deeploy_network_run(void);
+    void deeploy_network_init(void);
 
     {deployer.generate_io_buffer_initialization_code()}
     #endif
@@ -101,7 +101,7 @@ def generate_network_header(deployer: NetworkDeployer) -> str:
 
 
 def generate_network_implementation(deployer: NetworkDeployer, verbosity_cfg: CodeGenVerbosity) -> str:
-    """Returns ``Network.c``: ``RunNetwork`` and ``InitNetwork``."""
+    """Returns ``Network.c``: ``deeploy_network_run`` and ``deeploy_network_init``."""
     return f"""#include <stdio.h>
     #include <stdlib.h>
     #include <math.h>
@@ -109,11 +109,11 @@ def generate_network_implementation(deployer: NetworkDeployer, verbosity_cfg: Co
     #include "Network.h"
 
     {deployer.generate_buffer_initialization_code()}{deployer.generate_global_definition_code()}
-    void RunNetwork(void){{
+    void deeploy_network_run(void){{
     {deployer.generate_inference_initialization_code()}{deployer.generate_function(verbosity_cfg)}
     }}
 
-    void InitNetwork(void){{
+    void deeploy_network_init(void){{
     {deployer.generate_engine_initialization_code()}{deployer.generate_buffer_allocation_code()}
     }}
     """

@@ -14,25 +14,25 @@
 #include <string.h>
 
 int main(void) {
-  InitNetwork();
+  deeploy_network_init();
 
-  for (uint32_t buf = 0; buf < DeeployNetwork_num_inputs; buf++) {
-    memcpy(DeeployNetwork_inputs[buf], testInputVector[buf],
-           DeeployNetwork_inputs_bytes[buf]);
+  for (uint32_t i = 0; i < DeeployNetwork_num_inputs; i++) {
+    memcpy(DeeployNetwork_inputs[i], test_inputs[i],
+           DeeployNetwork_inputs_bytes[i]);
   }
 
-  RunNetwork();
+  deeploy_network_run();
 
   int32_t tot_err = 0;
   uint32_t tot = 0;
   int32_t diff;
   int32_t expected, actual;
 
-  for (uint32_t buf = 0; buf < DeeployNetwork_num_outputs; buf++) {
-    tot += DeeployNetwork_outputs_bytes[buf];
-    for (uint32_t i = 0; i < DeeployNetwork_outputs_bytes[buf]; i++) {
-      expected = ((char *)testOutputVector[buf])[i];
-      actual = ((char *)DeeployNetwork_outputs[buf])[i];
+  for (uint32_t i = 0; i < DeeployNetwork_num_outputs; i++) {
+    tot += DeeployNetwork_outputs_bytes[i];
+    for (uint32_t j = 0; j < DeeployNetwork_outputs_bytes[i]; j++) {
+      expected = ((char *)test_outputs[i])[j];
+      actual = ((char *)DeeployNetwork_outputs[i])[j];
       diff = expected - actual;
 
       if (diff) {
@@ -41,7 +41,7 @@ int main(void) {
         printf("Actual: %4" PRId32 "  ", actual);
         printf("Diff: %4" PRId32 " at Index %12" PRIu32 " in Output %" PRIu32
                "\r\n",
-               diff, i, buf);
+               diff, j, i);
       }
     }
   }
