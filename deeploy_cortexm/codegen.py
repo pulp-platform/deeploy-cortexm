@@ -88,11 +88,9 @@ def generate_test_outputs_header(deployer: NetworkDeployer, test_outputs: list[n
 def generate_network_header(deployer: NetworkDeployer) -> str:
     """Returns ``Network.h``: the I/O buffers and the entry points."""
     return f"""
-    #ifndef __DEEPLOY_HEADER__
-    #define __DEEPLOY_HEADER__
-    #include <stdio.h>
+    #ifndef DEEPLOY_NETWORK_H
+    #define DEEPLOY_NETWORK_H
     #include <stdint.h>
-    #include <stdlib.h>
     {deployer.generate_include_string()}
     void RunNetwork(void);
     void InitNetwork(void);
@@ -107,7 +105,6 @@ def generate_network_implementation(deployer: NetworkDeployer, verbosity_cfg: Co
     return f"""#include <stdio.h>
     #include <stdlib.h>
     #include <math.h>
-    {deployer.generate_include_string()}
 
     #include "Network.h"
 
