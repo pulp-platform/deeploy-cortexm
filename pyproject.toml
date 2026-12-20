@@ -16,7 +16,7 @@ authors = [
 license = "Apache-2.0"
 requires-python = ">=3.12"
 dependencies = [
-    "deeploy-core @ git+https://github.com/FondazioneChipsIT/Deeploy@am/deeploy-stdlib",
+    "deeploy-core @ git+https://github.com/pulp-platform/Deeploy@devel",
 ]
 
 [build-system]
