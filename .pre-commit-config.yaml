@@ -10,7 +10,7 @@ repos:
       - id: check-added-large-files
       - id: trailing-whitespace
   - repo: https://github.com/fsfe/reuse-tool
-    rev: v6.2.0
+    rev: v6.3.0
     hooks:
       - id: reuse
   - repo: https://github.com/google/yapf
@@ -19,25 +19,25 @@ repos:
       - id: yapf
         args: ["--in-place", "--parallel"]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.6
+    rev: v0.17.8
     hooks:
       - id: ruff-check
   - repo: https://github.com/pycqa/isort
-    rev: 5.12.0
+    rev: 9.0.2
     hooks:
       - id: isort
         args: ["--quiet"]
   - repo: https://github.com/PyCQA/autoflake
-    rev: v2.3.0
+    rev: v2.4.0
     hooks:
       - id: autoflake
         args: ["--remove-all-unused-imports", "--ignore-init-module-imports", "--in-place"]
   - repo: https://github.com/pre-commit/mirrors-clang-format
-    rev: v15.0.7
+    rev: v23.1.8
     hooks:
       - id: clang-format
         args: ["-i"]
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.33.0
+    rev: v1.38.0
     hooks:
       - id: yamllint
