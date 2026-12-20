@@ -28,3 +28,15 @@ include = ["deeploy_cortexm*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["N"]  # pep8-naming; formatting and imports stay with yapf and isort
+
+[tool.ruff.lint.pep8-naming]
+extend-ignore-names = [
+    "cmsis_nn_*",  # mirror the CMSIS-NN C struct names
+    "log",  # `from deeploy.logging import DEFAULT_LOGGER as log`
+]
