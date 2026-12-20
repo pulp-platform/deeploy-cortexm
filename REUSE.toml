@@ -1,0 +1,6 @@
+version = 1
+
+[[annotations]]
+path = "tests/**"
+SPDX-FileCopyrightText = "2023 ETH Zurich and University of Bologna"
+SPDX-License-Identifier = "CC-BY-ND-4.0"
