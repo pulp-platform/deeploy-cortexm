@@ -4,3 +4,8 @@ version = 1
 path = "tests/**"
 SPDX-FileCopyrightText = "2023 ETH Zurich and University of Bologna"
 SPDX-License-Identifier = "CC-BY-ND-4.0"
+
+[[annotations]]
+path = "**/*.md"
+SPDX-FileCopyrightText = "2026 ETH Zurich and University of Bologna"
+SPDX-License-Identifier = "CC-BY-ND-4.0"
