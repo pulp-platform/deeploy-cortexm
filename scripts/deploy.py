@@ -4,9 +4,9 @@
 """Generates the C code of an ONNX network for Cortex-M.
 
 Reads ``network.onnx``, ``inputs.npz`` and ``outputs.npz`` from one
-folder and writes ``Network.c``, ``Network.h``, ``testinputs.h`` and
-``testoutputs.h``. The arrays in the npz files are matched to the
-network's inputs and outputs by position.
+folder and writes ``deeploy_network.c``, ``deeploy_network.h``,
+``testinputs.h`` and ``testoutputs.h``. The arrays in the npz files
+are matched to the network's inputs and outputs by position.
 """
 
 import argparse
@@ -69,7 +69,7 @@ def deploy(test_dir: str, out_dir: str) -> None:
                              input_types,
                              cmsis_optimizer,
                              lambda graph: graph.nodes,
-                             name = "DeeployNetwork",
+                             name = "deeploy_network",
                              default_channels_first = False,
                              deeploy_state_dir = os.path.join(out_dir, "deeployStates"),
                              input_offsets = input_offsets)

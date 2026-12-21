@@ -59,7 +59,7 @@ cmake --build build --target qemu_deeploytest
 The last command builds the test app and runs it in QEMU. It ends with the number of wrong output bytes, for example `Errors: 0 out of 500`.
 
 `deploy.py` writes:
-- `Network.h` and `Network.c`: the network, with `deeploy_network_init()` and `deeploy_network_run()`, and its input and output buffers;
+- `deeploy_network.h` and `deeploy_network.c`: the network, with `deeploy_network_init()` and `deeploy_network_run()`, and its input and output buffers. The file names and the C names come from the deployer's name, `deeploy_network`;
 - `testinputs.h` and `testoutputs.h`: the test inputs and the expected outputs;
 - `deeployStates/`: the graphs Deeploy exports between its compilation stages, for debugging.
 

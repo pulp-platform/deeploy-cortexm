@@ -86,14 +86,18 @@ def generate_test_outputs_header(deployer: NetworkDeployer, test_outputs: list[n
 
 
 def generate_network_header(deployer: NetworkDeployer) -> str:
-    """Returns ``Network.h``: the I/O buffers and the entry points."""
+    """Returns ``<name>.h``: the I/O buffers and the entry points.
+
+    ``<name>`` is the deployer's name.
+    """
+    name = deployer.name
     return f"""
-    #ifndef DEEPLOY_NETWORK_H
-    #define DEEPLOY_NETWORK_H
+    #ifndef {name.upper()}_H
+    #define {name.upper()}_H
     #include <stdint.h>
     {deployer.generate_include_string()}
-    void deeploy_network_run(void);
-    void deeploy_network_init(void);
+    void {name}_run(void);
+    void {name}_init(void);
 
     {deployer.generate_io_buffer_initialization_code()}
     #endif
@@ -101,19 +105,23 @@ def generate_network_header(deployer: NetworkDeployer) -> str:
 
 
 def generate_network_implementation(deployer: NetworkDeployer, verbosity_cfg: CodeGenVerbosity) -> str:
-    """Returns ``Network.c``: ``deeploy_network_run`` and ``deeploy_network_init``."""
+    """Returns ``<name>.c``: ``<name>_run`` and ``<name>_init``.
+
+    ``<name>`` is the deployer's name.
+    """
+    name = deployer.name
     return f"""#include <stdio.h>
     #include <stdlib.h>
     #include <math.h>
 
-    #include "Network.h"
+    #include "{name}.h"
 
     {deployer.generate_buffer_initialization_code()}{deployer.generate_global_definition_code()}
-    void deeploy_network_run(void){{
+    void {name}_run(void){{
     {deployer.generate_inference_initialization_code()}{deployer.generate_function(verbosity_cfg)}
     }}
 
-    void deeploy_network_init(void){{
+    void {name}_init(void){{
     {deployer.generate_engine_initialization_code()}{deployer.generate_buffer_allocation_code()}
     }}
     """
@@ -132,8 +140,9 @@ def write_network(deployer: NetworkDeployer, test_inputs: list[np.ndarray], test
     test_outputs : list[np.ndarray]
         Expected outputs, one flat array per network output.
     out_dir : str
-        Folder for ``Network.c``, ``Network.h``, ``testinputs.h`` and
-        ``testoutputs.h``; created if missing.
+        Folder for ``<name>.c`` and ``<name>.h``, named after the
+        deployer, ``testinputs.h`` and ``testoutputs.h``; created if
+        missing.
     verbosity_cfg : CodeGenVerbosity
         Passed to the deployer's code generation.
     """
@@ -144,8 +153,8 @@ def write_network(deployer: NetworkDeployer, test_inputs: list[np.ndarray], test
     files = {
         "testinputs.h": generate_test_inputs_header(deployer, test_inputs),
         "testoutputs.h": generate_test_outputs_header(deployer, test_outputs),
-        "Network.h": generate_network_header(deployer),
-        "Network.c": generate_network_implementation(deployer, verbosity_cfg),
+        f"{deployer.name}.h": generate_network_header(deployer),
+        f"{deployer.name}.c": generate_network_implementation(deployer, verbosity_cfg),
     }
 
     for file_name, source in files.items():

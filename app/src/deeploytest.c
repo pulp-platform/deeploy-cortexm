@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#include "Network.h"
+#include "deeploy_network.h"
 #include "testinputs.h"
 #include "testoutputs.h"
 #include <inttypes.h>
@@ -16,9 +16,9 @@
 int main(void) {
   deeploy_network_init();
 
-  for (uint32_t i = 0; i < DeeployNetwork_num_inputs; i++) {
-    memcpy(DeeployNetwork_inputs[i], test_inputs[i],
-           DeeployNetwork_inputs_bytes[i]);
+  for (uint32_t i = 0; i < deeploy_network_num_inputs; i++) {
+    memcpy(deeploy_network_inputs[i], test_inputs[i],
+           deeploy_network_inputs_bytes[i]);
   }
 
   deeploy_network_run();
@@ -28,11 +28,11 @@ int main(void) {
   int32_t diff;
   int32_t expected, actual;
 
-  for (uint32_t i = 0; i < DeeployNetwork_num_outputs; i++) {
-    tot += DeeployNetwork_outputs_bytes[i];
-    for (uint32_t j = 0; j < DeeployNetwork_outputs_bytes[i]; j++) {
+  for (uint32_t i = 0; i < deeploy_network_num_outputs; i++) {
+    tot += deeploy_network_outputs_bytes[i];
+    for (uint32_t j = 0; j < deeploy_network_outputs_bytes[i]; j++) {
       expected = ((char *)test_outputs[i])[j];
-      actual = ((char *)DeeployNetwork_outputs[i])[j];
+      actual = ((char *)deeploy_network_outputs[i])[j];
       diff = expected - actual;
 
       if (diff) {

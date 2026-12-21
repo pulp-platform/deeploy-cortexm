@@ -4,7 +4,7 @@
 
 set(GENERATED_SOURCE "" CACHE PATH "Folder with the C files written by scripts/deploy.py")
 
-add_library(network OBJECT ${GENERATED_SOURCE}/Network.c)
+add_library(network OBJECT ${GENERATED_SOURCE}/deeploy_network.c)
 target_include_directories(network PUBLIC ${GENERATED_SOURCE})
 target_link_libraries(network PUBLIC deeploycmsis)
 
