@@ -12,16 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-int main(void) {
-  deeploy_network_init();
-
-  for (uint32_t i = 0; i < deeploy_network_num_inputs; i++) {
-    memcpy(deeploy_network_inputs[i], deeploy_network_test_inputs[i],
-           deeploy_network_inputs_bytes[i]);
-  }
-
-  deeploy_network_run();
-
+static int32_t compare_outputs(void) {
   int32_t tot_err = 0;
   uint32_t tot = 0;
   int32_t diff;
@@ -47,4 +38,17 @@ int main(void) {
   printf("Errors: %" PRId32 " out of %" PRIu32 " \r\n", tot_err, tot);
 
   return tot_err;
+}
+
+int main(void) {
+  deeploy_network_init();
+
+  for (uint32_t i = 0; i < deeploy_network_num_inputs; i++) {
+    memcpy(deeploy_network_inputs[i], deeploy_network_test_inputs[i],
+           deeploy_network_inputs_bytes[i]);
+  }
+
+  deeploy_network_run();
+
+  return compare_outputs();
 }
