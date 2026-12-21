@@ -41,12 +41,28 @@ def _c_array(data_type: type[BaseType], name: str, values: np.ndarray) -> str:
     if pad_bytes:
         elements += ["0"] * ((pad_bytes * 8 + data_type.type_width - 1) // data_type.type_width)
 
-    return f"{data_type.type_name} {name}[] ={{{', '.join(elements)}}};\n"
+    return f"const {data_type.type_name} {name}[] ={{{', '.join(elements)}}};\n"
 
 
-def generate_test_vectors_header(deployer: NetworkDeployer, test_inputs: list[np.ndarray],
+def generate_test_vectors_header(deployer: NetworkDeployer) -> str:
+    """Returns ``<name>_test_vectors.h``: the declarations of the test
+    inputs and the expected outputs.
+
+    ``<name>`` is the deployer's name.
+    """
+    name = deployer.name
+    return f"""
+    #ifndef {name.upper()}_TEST_VECTORS_H
+    #define {name.upper()}_TEST_VECTORS_H
+    extern const void* const {name}_test_inputs[];
+    extern const void* const {name}_test_outputs[];
+    #endif
+    """
+
+
+def generate_test_vectors_source(deployer: NetworkDeployer, test_inputs: list[np.ndarray],
                                  test_outputs: list[np.ndarray]) -> str:
-    """Returns ``<name>_test_vectors.h``: the input values and the
+    """Returns ``<name>_test_vectors.c``: the test inputs and the
     expected outputs as C arrays.
 
     ``<name>`` is the deployer's name.
@@ -80,12 +96,12 @@ def generate_test_vectors_header(deployer: NetworkDeployer, test_inputs: list[np
         arrays += _c_array(data_type, vector_name, values)
 
     return f"""
-    #ifndef {name.upper()}_TEST_VECTORS_H
-    #define {name.upper()}_TEST_VECTORS_H
+    #include "{name}.h"
+    #include "{name}_test_vectors.h"
+
     {arrays}
-    void* {name}_test_inputs[{len(inputs)}] = {{{', '.join(inputs)}}};
-    void* {name}_test_outputs[{len(outputs)}] = {{{', '.join(outputs)}}};
-    #endif
+    const void* const {name}_test_inputs[{len(inputs)}] = {{{', '.join(inputs)}}};
+    const void* const {name}_test_outputs[{len(outputs)}] = {{{', '.join(outputs)}}};
     """
 
 
@@ -108,7 +124,7 @@ def generate_network_header(deployer: NetworkDeployer) -> str:
     """
 
 
-def generate_network_implementation(deployer: NetworkDeployer, verbosity_cfg: CodeGenVerbosity) -> str:
+def generate_network_source(deployer: NetworkDeployer, verbosity_cfg: CodeGenVerbosity) -> str:
     """Returns ``<name>.c``: ``<name>_run`` and ``<name>_init``.
 
     ``<name>`` is the deployer's name.
@@ -144,9 +160,9 @@ def write_network(deployer: NetworkDeployer, test_inputs: list[np.ndarray], test
     test_outputs : list[np.ndarray]
         Expected outputs, one flat array per network output.
     out_dir : str
-        Folder for ``<name>.c``, ``<name>.h`` and
-        ``<name>_test_vectors.h``, where ``<name>`` is the deployer's
-        name; created if missing.
+        Folder for ``<name>.c``, ``<name>.h``,
+        ``<name>_test_vectors.c`` and ``<name>_test_vectors.h``, where
+        ``<name>`` is the deployer's name; created if missing.
     verbosity_cfg : CodeGenVerbosity
         Passed to the deployer's code generation.
     """
@@ -155,9 +171,10 @@ def write_network(deployer: NetworkDeployer, test_inputs: list[np.ndarray], test
     os.makedirs(out_dir, exist_ok = True)
 
     files = {
-        f"{deployer.name}_test_vectors.h": generate_test_vectors_header(deployer, test_inputs, test_outputs),
+        f"{deployer.name}_test_vectors.h": generate_test_vectors_header(deployer),
+        f"{deployer.name}_test_vectors.c": generate_test_vectors_source(deployer, test_inputs, test_outputs),
         f"{deployer.name}.h": generate_network_header(deployer),
-        f"{deployer.name}.c": generate_network_implementation(deployer, verbosity_cfg),
+        f"{deployer.name}.c": generate_network_source(deployer, verbosity_cfg),
     }
 
     for file_name, source in files.items():
