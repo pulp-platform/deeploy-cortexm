@@ -9,6 +9,7 @@ name: CI
   push:
     branches:
       - main
+      - devel
   pull_request:
   workflow_dispatch:
 
@@ -63,6 +64,6 @@ jobs:
       - name: Publish the image
         if: github.event_name == 'push'
         run: |
-          image=ghcr.io/${GITHUB_REPOSITORY,,}:main
+          image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_REF_NAME}
           docker tag deeploy-cortexm:ci "$image"
           docker push "$image"

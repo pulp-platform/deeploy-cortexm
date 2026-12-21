@@ -23,16 +23,16 @@ cd deeploy-cortexm
 
 ### In the container (recommended)
 
-The image has the Arm GCC toolchain with picolibc, CMake, QEMU, the Python dependencies, pytest and clang-format. CI publishes it on every push to `main`; you can also build it yourself:
+The image has the Arm GCC toolchain with picolibc, CMake, QEMU, the Python dependencies, pytest and clang-format. CI publishes it on every push to `devel`; you can also build it yourself:
 ```bash
-docker pull ghcr.io/pulp-platform/deeploy-cortexm:main
+docker pull ghcr.io/pulp-platform/deeploy-cortexm:devel
 # or
-docker build -t ghcr.io/pulp-platform/deeploy-cortexm:main .
+docker build -t ghcr.io/pulp-platform/deeploy-cortexm:devel .
 ```
 
 Start it with the repository mounted, then install `deeploy-core` and this package:
 ```bash
-docker run -it --rm -v "$PWD:/app/deeploy-cortexm" -w /app/deeploy-cortexm ghcr.io/pulp-platform/deeploy-cortexm:main
+docker run -it --rm -v "$PWD:/app/deeploy-cortexm" -w /app/deeploy-cortexm ghcr.io/pulp-platform/deeploy-cortexm:devel
 pip install -e .
 ```
 
