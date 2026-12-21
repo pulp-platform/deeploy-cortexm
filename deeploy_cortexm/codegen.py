@@ -34,7 +34,7 @@ def _c_array(data_type: type[BaseType], name: str, values: np.ndarray) -> str:
     if data_type.type_name == "float32_t":
         elements = [f"{x}f" if not (np.isinf(x) or np.isnan(x)) else str(x) for x in values]
     else:
-        elements = [str(x) for x in values]
+        elements = [str(int(x)) for x in values]
 
     # WIESEP: Arrays have to be 4 byte aligned (at least in banshee)
     pad_bytes = (-(values.size * data_type.type_width // 8)) % 4
