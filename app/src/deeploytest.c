@@ -5,8 +5,7 @@
  */
 
 #include "deeploy_network.h"
-#include "testinputs.h"
-#include "testoutputs.h"
+#include "deeploy_network_test_vectors.h"
 #include <inttypes.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -17,7 +16,7 @@ int main(void) {
   deeploy_network_init();
 
   for (uint32_t i = 0; i < deeploy_network_num_inputs; i++) {
-    memcpy(deeploy_network_inputs[i], test_inputs[i],
+    memcpy(deeploy_network_inputs[i], deeploy_network_test_inputs[i],
            deeploy_network_inputs_bytes[i]);
   }
 
@@ -31,7 +30,7 @@ int main(void) {
   for (uint32_t i = 0; i < deeploy_network_num_outputs; i++) {
     tot += deeploy_network_outputs_bytes[i];
     for (uint32_t j = 0; j < deeploy_network_outputs_bytes[i]; j++) {
-      expected = ((char *)test_outputs[i])[j];
+      expected = ((char *)deeploy_network_test_outputs[i])[j];
       actual = ((char *)deeploy_network_outputs[i])[j];
       diff = expected - actual;
 

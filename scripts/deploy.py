@@ -4,9 +4,9 @@
 """Generates the C code of an ONNX network for Cortex-M.
 
 Reads ``network.onnx``, ``inputs.npz`` and ``outputs.npz`` from one
-folder and writes ``deeploy_network.c``, ``deeploy_network.h``,
-``testinputs.h`` and ``testoutputs.h``. The arrays in the npz files
-are matched to the network's inputs and outputs by position.
+folder and writes ``deeploy_network.c``, ``deeploy_network.h`` and
+``deeploy_network_test_vectors.h``. The arrays in the npz files are
+matched to the network's inputs and outputs by position.
 """
 
 import argparse

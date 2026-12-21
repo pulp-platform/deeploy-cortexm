@@ -44,10 +44,17 @@ def _c_array(data_type: type[BaseType], name: str, values: np.ndarray) -> str:
     return f"{data_type.type_name} {name}[] ={{{', '.join(elements)}}};\n"
 
 
-def generate_test_inputs_header(deployer: NetworkDeployer, test_inputs: list[np.ndarray]) -> str:
-    """Returns ``testinputs.h``: the input values as C arrays."""
-    vectors = []
-    ret_str = ""
+def generate_test_vectors_header(deployer: NetworkDeployer, test_inputs: list[np.ndarray],
+                                 test_outputs: list[np.ndarray]) -> str:
+    """Returns ``<name>_test_vectors.h``: the input values and the
+    expected outputs as C arrays.
+
+    ``<name>`` is the deployer's name.
+    """
+    name = deployer.name
+    arrays = ""
+
+    inputs = []
     for index, values in enumerate(test_inputs):
         if np.prod(values.shape) == 0:
             continue
@@ -60,29 +67,26 @@ def generate_test_inputs_header(deployer: NetworkDeployer, test_inputs: list[np.
 
         values = _shape_broadcast(deployer.ctxt, values, buffer_name)
 
-        vector_name = f"test_input_{index}"
-        vectors.append(vector_name)
-        ret_str += _c_array(deployer.ctxt.lookup(buffer_name)._type.referenced_type, vector_name, values)
+        vector_name = f"{name}_test_input_{index}"
+        inputs.append(vector_name)
+        arrays += _c_array(deployer.ctxt.lookup(buffer_name)._type.referenced_type, vector_name, values)
 
-    ret_str += f"void* test_inputs[{len(vectors)}] = {{{', '.join(vectors)}}};\n"
-
-    return ret_str
-
-
-def generate_test_outputs_header(deployer: NetworkDeployer, test_outputs: list[np.ndarray]) -> str:
-    """Returns ``testoutputs.h``: the expected outputs as C arrays."""
-    vectors = []
-    ret_str = ""
+    outputs = []
     for index, values in enumerate(test_outputs):
         data_type = deployer.ctxt.lookup(f"output_{index}")._type.referenced_type
 
-        vector_name = f"test_output_{index}"
-        vectors.append(vector_name)
-        ret_str += _c_array(data_type, vector_name, values)
+        vector_name = f"{name}_test_output_{index}"
+        outputs.append(vector_name)
+        arrays += _c_array(data_type, vector_name, values)
 
-    ret_str += f"void* test_outputs[{len(vectors)}] = {{{', '.join(vectors)}}};\n"
-
-    return ret_str
+    return f"""
+    #ifndef {name.upper()}_TEST_VECTORS_H
+    #define {name.upper()}_TEST_VECTORS_H
+    {arrays}
+    void* {name}_test_inputs[{len(inputs)}] = {{{', '.join(inputs)}}};
+    void* {name}_test_outputs[{len(outputs)}] = {{{', '.join(outputs)}}};
+    #endif
+    """
 
 
 def generate_network_header(deployer: NetworkDeployer) -> str:
@@ -140,9 +144,9 @@ def write_network(deployer: NetworkDeployer, test_inputs: list[np.ndarray], test
     test_outputs : list[np.ndarray]
         Expected outputs, one flat array per network output.
     out_dir : str
-        Folder for ``<name>.c`` and ``<name>.h``, named after the
-        deployer, ``testinputs.h`` and ``testoutputs.h``; created if
-        missing.
+        Folder for ``<name>.c``, ``<name>.h`` and
+        ``<name>_test_vectors.h``, where ``<name>`` is the deployer's
+        name; created if missing.
     verbosity_cfg : CodeGenVerbosity
         Passed to the deployer's code generation.
     """
@@ -151,8 +155,7 @@ def write_network(deployer: NetworkDeployer, test_inputs: list[np.ndarray], test
     os.makedirs(out_dir, exist_ok = True)
 
     files = {
-        "testinputs.h": generate_test_inputs_header(deployer, test_inputs),
-        "testoutputs.h": generate_test_outputs_header(deployer, test_outputs),
+        f"{deployer.name}_test_vectors.h": generate_test_vectors_header(deployer, test_inputs, test_outputs),
         f"{deployer.name}.h": generate_network_header(deployer),
         f"{deployer.name}.c": generate_network_implementation(deployer, verbosity_cfg),
     }

@@ -60,7 +60,7 @@ The last command builds the test app and runs it in QEMU. It ends with the numbe
 
 `deploy.py` writes:
 - `deeploy_network.h` and `deeploy_network.c`: the network, with `deeploy_network_init()` and `deeploy_network_run()`, and its input and output buffers. The file names and the C names come from the deployer's name, `deeploy_network`;
-- `testinputs.h` and `testoutputs.h`: the test inputs and the expected outputs;
+- `deeploy_network_test_vectors.h`: the test inputs and the expected outputs;
 - `deeployStates/`: the graphs Deeploy exports between its compilation stages, for debugging.
 
 To build with LLVM instead of GCC, configure with `-DTOOLCHAIN=LLVM -DTOOLCHAIN_INSTALL_DIR=<LLVM install>`. The install must have picolibc for Arm in `picolibc/arm`, as in Deeploy's container.
