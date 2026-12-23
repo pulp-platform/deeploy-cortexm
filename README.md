@@ -11,7 +11,7 @@ deeploy-cortexm compiles ONNX networks into C for Arm Cortex-M microcontrollers,
 | `cmake/` | Toolchain files (GCC, LLVM) and the Cortex-M4 and QEMU settings |
 | `app/` | The test app: copies the test inputs, runs the network and compares the outputs |
 | `scripts/deploy.py` | Generates the C code of one network |
-| `tests/` | 13 test networks and `test_qemu.py`, which runs them |
+| `tests/` | The test networks and `test_qemu.py`, which runs them |
 
 ## Setup
 

@@ -8,8 +8,8 @@ import onnx_graphsurgeon as gs
 
 from deeploy import DeploymentPlatform, SignPropDeployer, TopologyOptimizer
 from deeploy.data_types import Pointer
-from deeploy.stdlib.passes import DebugPrintMergePass, NCHWtoNHWCPass, TransposeConstOptPass, \
-    TransposeMatmulInputsPass, TransposeMergePass
+from deeploy.stdlib.passes import DebugPrintMergePass, NCHWtoNHWCPass, RemoveGlobalOutputReshapePass, \
+    TransposeConstOptPass, TransposeMatmulInputsPass, TransposeMergePass
 
 
 class CMSISDeployer(SignPropDeployer):
@@ -41,5 +41,6 @@ class CMSISDeployer(SignPropDeployer):
             NCHWtoNHWCPass(self.default_channels_first),
             TransposeMergePass(),
             TransposeConstOptPass(),
+            RemoveGlobalOutputReshapePass(),
             DebugPrintMergePass()
         ]
